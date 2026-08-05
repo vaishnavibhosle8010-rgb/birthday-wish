@@ -1,0 +1,317 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    color:white;
+
+    background:linear-gradient(-45deg,#170c2d,#30144d,#6d1f62,#ff4d8d);
+
+    background-size:400% 400%;
+
+    animation:bgMove 15s ease infinite;
+
+}
+
+/* ==========================
+   BACKGROUND
+========================== */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* ==========================
+   FLOATING HEARTS
+========================== */
+
+.hearts{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-80px;
+
+    font-size:22px;
+
+    color:rgba(255,255,255,.55);
+
+    animation:heartFloat 12s linear infinite;
+
+}
+
+.hearts span:nth-child(1){left:8%; animation-delay:0s;}
+.hearts span:nth-child(2){left:20%; animation-delay:2s;}
+.hearts span:nth-child(3){left:35%; animation-delay:4s;}
+.hearts span:nth-child(4){left:50%; animation-delay:1s;}
+.hearts span:nth-child(5){left:65%; animation-delay:5s;}
+.hearts span:nth-child(6){left:80%; animation-delay:3s;}
+.hearts span:nth-child(7){left:92%; animation-delay:6s;}
+
+@keyframes heartFloat{
+
+    0%{
+        transform:translateY(0) scale(.7);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.3);
+        opacity:0;
+    }
+
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+/* ==========================
+   GLASS CARD
+========================== */
+
+.glass-card{
+
+    width:90%;
+
+    max-width:850px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:30px;
+
+    padding:45px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+
+    animation:fadeIn 1.5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+   HEADINGS
+========================== */
+
+h1{
+
+    text-align:center;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:60px;
+
+    color:#ffd8eb;
+
+}
+
+h3{
+
+    text-align:center;
+
+    margin-top:10px;
+
+    margin-bottom:35px;
+
+    font-weight:400;
+
+    color:#ffeaf5;
+
+}
+
+/* ==========================
+   LETTER
+========================== */
+
+.letter{
+
+    height:420px;
+
+    overflow-y:auto;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    line-height:2;
+
+    font-size:18px;
+
+    color:#fff;
+
+    white-space:pre-line;
+
+    scroll-behavior:smooth;
+
+}
+
+/* Scrollbar */
+
+.letter::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.letter::-webkit-scrollbar-thumb{
+
+    background:#ff7bb4;
+
+    border-radius:10px;
+
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+button{
+
+    display:block;
+
+    margin:35px auto 0;
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:18px 40px;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ff4d8d,#ff85b5);
+
+    transition:.35s;
+
+    box-shadow:0 0 25px rgba(255,90,150,.5);
+
+}
+
+button:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:0 0 40px rgba(255,90,150,.8);
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .glass-card{
+
+        padding:25px;
+
+    }
+
+    h1{
+
+        font-size:42px;
+
+    }
+
+    .letter{
+
+        height:350px;
+
+        font-size:16px;
+
+        padding:20px;
+
+    }
+
+}
